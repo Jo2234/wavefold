@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="See and hear how digital sampling can turn a higher tone into a lower one.">
+  <title>Wavefold · A signal sampling lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="label">Signal sampling lab</div>
+      <h1>Wavefold<span>.</span></h1>
+      <p>See and hear what happens when two tones leave the same digital samples.</p>
+    </header>
+    <div class="workspace">
+      <section class="controls" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Signal settings</h2>
+        <div class="control">
+          <label for="frequency">Source tone <output id="frequency-value" for="frequency"></output></label>
+          <input id="frequency" type="range" min="100" max="1000" step="10" value="440">
+        </div>
+        <div class="control">
+          <label for="rate">Sample rate <output id="rate-value" for="rate"></output></label>
+          <input id="rate" type="range" min="200" max="1000" step="10" value="600">
+        </div>
+        <div class="presets" id="examples" aria-label="Example settings"></div>
+        <div class="tone-actions">
+          <button type="button" id="hear-source">Play source</button>
+          <button type="button" id="hear-fold">Play recovered</button>
+        </div>
+        <p class="note" id="audio-status" role="status">Each tone plays for under one second.</p>
+      </section>
+      <section class="scope" aria-labelledby="scope-heading">
+        <h2 id="scope-heading">Compare the waves</h2>
+        <div class="readouts">
+          <div><small>Recovered tone</small><strong id="folded"></strong></div>
+          <div><small>Nyquist frequency</small><strong id="nyquist"></strong></div>
+        </div>
+        <canvas id="scope" role="img" aria-label="Source and recovered cosine waves with sampled points" aria-describedby="explanation"></canvas>
+        <div class="legend" aria-hidden="true">
+          <span><i class="source"></i>Source</span>
+          <span><i class="fold"></i>Recovered</span>
+          <span><i class="point"></i>Samples</span>
+        </div>
+        <p id="explanation"></p>
+      </section>
+    </div>
+    <section class="challenge" aria-labelledby="challenge-heading">
+      <div>
+        <h2 id="challenge-heading">Predict the fold</h2>
+        <p id="question"></p>
+        <div id="choices" aria-label="Prediction choices"></div>
+      </div>
+      <div>
+        <p id="answer" role="status">Choose the frequency that leaves the same samples.</p>
+        <button type="button" id="next" hidden>Next prediction</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
